@@ -30,18 +30,18 @@ dan frontend/data/hosting; setiap anggota melakukan commit dari akunnya sendiri.
 
 ## Tabel sumber data
 
-Tanggal akses data awal: **12 Desember 2026**; pembaruan dari
-`Data_Website_SD_Muhammadiyah_Baturan.docx` dan tautan sumbernya: **27 Desember 2026**.
+Tanggal akses data awal: **12 Desember 2026**; pembaruan data dan tautan
+sumbernya: **27 Desember 2026**.
 
 | Data | Nilai | Sumber | Tanggal diambil | Verifikasi |
 |---|---|---|---|---|
-| Nama resmi (Dapodik) | SD Muhammadiyah Baturan | Dapodik; dokumen data 27 Des 2026 | 27 Des 2026 | ✓ |
-| Nama publik | SD Muhammadiyah PK Baturan | Dokumen data 27 Des 2026 | 27 Des 2026 | ✓ |
+| Nama resmi (Dapodik) | SD Muhammadiyah Baturan | Dapodik; dokumen internal tim 27 Des 2026 | 27 Des 2026 | ✓ |
+| Nama publik | SD Muhammadiyah PK Baturan | Dokumen internal tim 27 Des 2026 | 27 Des 2026 | ✓ |
 | NPSN | 20312247 | Dapodik (https://referensi.data.kemendikdasmen.go.id/satpen/detail/20312247) | 12 Des 2026 | ✓ |
-| Jenjang dan status | Sekolah dasar swasta | Data Referensi Kemendikdasmen; Sekolah Kita; dokumen data 27 Des 2026 | 27 Des 2026 | ✓ |
+| Jenjang dan status | Sekolah dasar swasta | Data Referensi Kemendikdasmen; Sekolah Kita; dokumen internal tim 27 Des 2026 | 27 Des 2026 | ✓ |
 | Akreditasi | A | Data Referensi Kemendikdasmen; Sekolah Kita; panel Google | 27 Des 2026 | ✓ |
 | Kontak sekolah | (0271) 7653672; Humas 0859 5146 6102; sd.muhammadiyah.baturan@gmail.com | Dapodik; Data Referensi; panel Google; Instagram @sdmuhprogramkhususbaturan | 27 Des 2026 | ✓; Humas resmi publik |
-| Alamat | Jl. Ketupat 4, Griyan RT 04/RW 01, Baturan, Kecamatan Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171 | Dapodik; Data Referensi; dokumen data 27 Des 2026 | 27 Des 2026 | ✓ |
+| Alamat | Jl. Ketupat 4, Griyan RT 04/RW 01, Baturan, Kecamatan Colomadu, Kabupaten Karanganyar, Jawa Tengah 57171 | Dapodik; Data Referensi; dokumen internal tim 27 Des 2026 | 27 Des 2026 | ✓ |
 | Organisasi induk | PDM Kab. Karanganyar / PCM Colomadu | Dapodik; kop dokumen asesmen PCM Colomadu | 12 Des 2026 | ✓ |
 | Luas tanah sekolah | 1.750 m² | Dapodik (situs referensi) | 12 Des 2026 | ✓ |
 | SK izin operasional | 421.2/112/2013, TMT 30 Juli 2013 | Dapodik (situs referensi) | 12 Des 2026 | ✓ |
@@ -55,12 +55,12 @@ Tanggal akses data awal: **12 Desember 2026**; pembaruan dari
 | Berita pelatihan koding | Kegiatan 17 Apr 2026; terbit 18 Apr 2026 10.16 WIB; 31 siswa kelas V + 2 guru | News UMS (https://news.ums.ac.id/id/berita/dosen-fki-ums-laksanakan-pengabdian-masyarakat-melalui-pelatihan-coding-berbasis-deep-learning-untuk-siswa-sd/); Edukreatif (https://edukreatif.id/2026/04/21/dosen-fki-ums-gelar-pengabdian-masyarakat-pendampingan-coding-berbasis-deep-learning-bagi-siswa-sd-muhammadiyah-pk-baturan/) | 27 Des 2026 | ✓ |
 | Berita pelatihan STEM guru | Kegiatan 27 Nov 2026; terbit 1 Des 2026 16.08 WIB; di sekolah | News UMS (https://news.ums.ac.id/id/berita/ums-perkuat-kompetensi-guru-sd-muhammadiyah-pk-baturan-melalui-pembelajaran-deep-learning-berbasis-stem/) | 27 Des 2026 | ✓ |
 | Agenda kegiatan 2026 | 11 Mar, 17 Apr, 27 Nov 2026; jam mulai belum tersedia | Tiga berita di atas | 27 Des 2026 | ✓ tanggal; ◐ jam |
-| Tautan PDM Karanganyar | https://muhammadiyahkaranganyar.or.id/ | Situs PDM Karanganyar (tautan pada dokumen data) | 27 Des 2026 | ✓ diuji 27 Des 2026 |
+| Tautan PDM Karanganyar | https://muhammadiyahkaranganyar.or.id/ | Situs PDM Karanganyar (tautan pada dokumen internal tim) | 27 Des 2026 | ✓ diuji 27 Des 2026 |
 | Tautan PCM Colomadu | https://muhammadiyahcolomadu.or.id | Situs PCM Colomadu | 12 Des 2026 | ✓ diuji 27 Des 2026 |
 | Tautan PP Muhammadiyah | https://muhammadiyah.or.id | Situs PP Muhammadiyah | 12 Des 2026 | ✓ diuji 27 Des 2026 |
 | Situs resmi sekolah | http://sdmuhammadiyah-pkbaturan.sch.id/ | Domain disebut di profil Instagram sekolah | 27 Des 2026 | ◐ aktif belum terverifikasi |
 | Akun media sosial resmi | Instagram @sdmuhprogramkhususbaturan; YouTube SDMPK Baturan | https://www.instagram.com/sdmuhprogramkhususbaturan/ ; https://www.youtube.com/channel/UCYhr89teUZNzDgPXA1sFTiA | 27 Des 2026 | ✓ diuji 27 Des 2026 (Instagram); YouTube arsip 12 Des 2026 |
-| Lokasi Google Maps | https://www.google.com/maps/search/?api=1&query=SD+Muhammadiyah+PK+Baturan+Colomadu | Panel informasi Google; dokumen data 27 Des 2026 | 27 Des 2026 | ✓ diuji 27 Des 2026 |
+| Lokasi Google Maps | https://www.google.com/maps/search/?api=1&query=SD+Muhammadiyah+PK+Baturan+Colomadu | Panel informasi Google; dokumen internal tim 27 Des 2026 | 27 Des 2026 | ✓ diuji 27 Des 2026 |
 | Logo Muhammadiyah | Wikimedia Commons (tidak diubah) | https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg | 12 Des 2026 | ✓ |
 | Logo sekolah | Berkas tim `gambar/logo_sekolah.jpg` → `frontend/public/logo-sekolah.jpg` | Berkas tim di folder `gambar/` | 27 Des 2026 | ✓ dipakai di Profil |
 | Foto kegiatan & sampul berita | Berkas dari tim (folder `gambar/`), disalin ke `backend/web/seed_images/` | Berkas tim di folder `gambar/` | 27 Des 2026 | ◐ izin, kredit & poster PPDB perlu diverifikasi |
@@ -72,7 +72,7 @@ Status: **✓ terverifikasi** · **◐ perlu konfirmasi** · **– belum tersedi
 Catatan sumber:
 - Telepon **0271-7653672** mengikuti Dapodik dan Data Referensi. Nomor **0271-7653572** dari dokumen lama (Scribd) tidak dipakai karena belum terkonfirmasi. Kode pos 57171 mengikuti Dapodik; sumber lowongan kerja tidak dipakai sebagai rujukan.
 - Nomor **0859 5146 6102** adalah nomor **Humas resmi** yang dipublikasikan pada panel Google dan kutipan Instagram sekolah, bukan nomor HP pribadi. Nomor ini ditampilkan sebagai kontak Humas untuk informasi sekolah/SPMB.
-- Data 2026 diambil dari dokumen `Data_Website_SD_Muhammadiyah_Baturan.docx` (27 Des 2026); seluruh tautan sumber asli tercantum di dokumen tersebut dan sudah dimasukkan ke data berita.
+- Data 2026 diambil dari data internal tim (27 Des 2026, tidak disertakan di repo); seluruh tautan sumber aslinya sudah dimasukkan ke data berita.
 - Tanggal kegiatan dan tanggal terbit berita dicatat terpisah karena News UMS mempublikasikan liputan setelah acara selesai. **Jam mulai ketiga kegiatan belum ditemukan**, sehingga tidak diisi jam karangan.
 - Angka **144 siswa** (Pesantren Ramadan) dan **31 siswa** (pelatihan koding) adalah peserta dua kegiatan berbeda, bukan jumlah total siswa/guru/rombel sekolah.
 
