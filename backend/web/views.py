@@ -20,9 +20,11 @@ from .models import (
 )
 from .permissions import IsStaff
 from .serializers import (
+    AgendaKelolaSerializer,
     AgendaSerializer,
     BeritaKelolaSerializer,
     BeritaSerializer,
+    LayananKelolaSerializer,
     LayananSerializer,
     PengurusSerializer,
     PesanKelolaSerializer,
@@ -119,6 +121,24 @@ class BeritaKelolaViewSet(viewsets.ModelViewSet):
     pagination_class = KelolaPagination
     filter_backends = [SearchFilter]
     search_fields = ["judul", "isi"]
+
+
+class AgendaKelolaViewSet(viewsets.ModelViewSet):
+    """CRUD agenda kegiatan untuk pengurus."""
+
+    queryset = Agenda.objects.all()
+    serializer_class = AgendaKelolaSerializer
+    permission_classes = [IsStaff]
+    pagination_class = None
+
+
+class LayananKelolaViewSet(viewsets.ModelViewSet):
+    """CRUD layanan/program untuk pengurus, termasuk unggah gambar."""
+
+    queryset = Layanan.objects.all()
+    serializer_class = LayananKelolaSerializer
+    permission_classes = [IsStaff]
+    pagination_class = None
 
 
 class PesanKelolaViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):

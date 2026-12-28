@@ -8,9 +8,11 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from web.views import (
+    AgendaKelolaViewSet,
     AgendaViewSet,
     BeritaKelolaViewSet,
     BeritaViewSet,
+    LayananKelolaViewSet,
     LayananViewSet,
     PengurusViewSet,
     PesanCreateView,
@@ -27,6 +29,8 @@ router.register("berita", BeritaViewSet, basename="berita")
 router.register("agenda", AgendaViewSet, basename="agenda")
 router.register("tautan", TautanTerkaitViewSet, basename="tautan")
 router.register("kelola/berita", BeritaKelolaViewSet, basename="kelola-berita")
+router.register("kelola/agenda", AgendaKelolaViewSet, basename="kelola-agenda")
+router.register("kelola/layanan", LayananKelolaViewSet, basename="kelola-layanan")
 router.register("kelola/pesan", PesanKelolaViewSet, basename="kelola-pesan")
 
 urlpatterns = [

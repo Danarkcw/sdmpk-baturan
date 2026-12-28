@@ -4,6 +4,8 @@ import { useAuth } from '../AuthContext'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { ApiError, apiDelete, apiGet, apiPatch, apiPost } from '../lib/api'
 import { formatTanggalWaktu } from '../lib/format'
+import KelolaAgenda from '../components/KelolaAgenda'
+import KelolaLayanan from '../components/KelolaLayanan'
 import Pagination from '../components/Pagination'
 import { useToast } from '../components/Toast'
 
@@ -38,7 +40,10 @@ function formAwal() {
 const PAGE_SIZE = 10
 
 export default function Kelola() {
-  usePageMeta('Kelola', 'Dashboard pengurus untuk mengelola berita dan pesan.')
+  usePageMeta(
+    'Kelola',
+    'Dashboard pengurus untuk mengelola berita, agenda, layanan, dan pesan.',
+  )
   const { token, isLoggedIn, logout } = useAuth()
   const navigate = useNavigate()
   const toast = useToast()
@@ -58,11 +63,15 @@ export default function Kelola() {
   const [pesanForm, setPesanForm] = useState('')
   const [menyimpan, setMenyimpan] = useState(false)
 
+  const tanganiSesi = useCallback(() => {
+    logout()
+    navigate('/masuk', { replace: true })
+  }, [logout, navigate])
+
   const tanganiError = useCallback(
     (err) => {
       if (err instanceof ApiError && err.status === 401) {
-        logout()
-        navigate('/masuk', { replace: true })
+        tanganiSesi()
         return true
       }
       if (err instanceof ApiError && err.status === 403) {
@@ -71,7 +80,7 @@ export default function Kelola() {
       }
       return false
     },
-    [logout, navigate],
+    [tanganiSesi],
   )
 
   const muat = useCallback(async () => {
@@ -215,7 +224,7 @@ export default function Kelola() {
               Dashboard Pengurus
             </h1>
             <p className="mt-gutter-xs font-body text-body-md text-primary-container">
-              Kelola berita dan pesan masuk sekolah.
+              Kelola berita, agenda, layanan, dan pesan masuk sekolah.
             </p>
           </div>
           <button type="button" className="btn btn-light" onClick={keluar}>
@@ -391,6 +400,10 @@ export default function Kelola() {
                 onChange={setPage}
               />
             </div>
+
+            <KelolaAgenda token={token} onAuthError={tanganiSesi} />
+
+            <KelolaLayanan token={token} onAuthError={tanganiSesi} />
 
             <div className="flex animate-fade-up flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-lg">
               <div className="flex flex-wrap items-center gap-gutter-sm">

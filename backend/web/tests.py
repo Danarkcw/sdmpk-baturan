@@ -236,6 +236,98 @@ class KelolaBeritaTest(APITestCase):
         self.assertIn("Berita Draf", judul)
 
 
+class KelolaAgendaLayananTest(APITestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._media = tempfile.TemporaryDirectory()
+        cls._media_override = override_settings(MEDIA_ROOT=cls._media.name)
+        cls._media_override.enable()
+        super().setUpClass()
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        cls._media_override.disable()
+        cls._media.cleanup()
+
+    @classmethod
+    def setUpTestData(cls):
+        DataDasar.buat_data_dasar()
+        cls.staf = User.objects.create_user(
+            username="admin_konten", password="rahasia123", is_staff=True
+        )
+        cls.non_staf = User.objects.create_user(
+            username="bukan_staf", password="rahasia123"
+        )
+
+    def _login(self, user):
+        token = self.client.post(
+            "/api/auth/token/",
+            {"username": user.username, "password": "rahasia123"},
+            format="json",
+        ).json()["access"]
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+
+    def test_kelola_agenda_wajib_staf_dan_bisa_crud(self):
+        self.assertEqual(self.client.get("/api/kelola/agenda/").status_code, 401)
+        self._login(self.non_staf)
+        self.assertEqual(self.client.get("/api/kelola/agenda/").status_code, 403)
+
+        self._login(self.staf)
+        waktu = (timezone.now() + timedelta(days=5)).isoformat()
+        buat = self.client.post(
+            "/api/kelola/agenda/",
+            {
+                "nama_kegiatan": "Agenda Baru",
+                "waktu_mulai": waktu,
+                "tempat": "Aula",
+                "keterangan": "Keterangan agenda.",
+            },
+            format="json",
+        )
+        self.assertEqual(buat.status_code, 201, buat.content)
+        agenda_id = buat.json()["id"]
+        ubah = self.client.patch(
+            f"/api/kelola/agenda/{agenda_id}/",
+            {"tempat": "Ruang Guru"},
+            format="json",
+        )
+        self.assertEqual(ubah.status_code, 200)
+        self.assertEqual(ubah.json()["tempat"], "Ruang Guru")
+        hapus = self.client.delete(f"/api/kelola/agenda/{agenda_id}/")
+        self.assertEqual(hapus.status_code, 204)
+
+    def test_kelola_layanan_wajib_staf_dan_bisa_crud_dengan_gambar(self):
+        self.assertEqual(self.client.get("/api/kelola/layanan/").status_code, 401)
+        self._login(self.non_staf)
+        self.assertEqual(self.client.get("/api/kelola/layanan/").status_code, 403)
+
+        self._login(self.staf)
+        buat = self.client.post(
+            "/api/kelola/layanan/",
+            {
+                "nama": "Layanan Baru",
+                "ringkasan": "Ringkasan layanan.",
+                "deskripsi": "Deskripsi layanan baru.",
+                "urutan": 9,
+                "gambar_upload": buat_gambar_png(),
+            },
+            format="multipart",
+        )
+        self.assertEqual(buat.status_code, 201, buat.content)
+        layanan_id = buat.json()["id"]
+        self.assertTrue(buat.json()["slug"])
+        ubah = self.client.patch(
+            f"/api/kelola/layanan/{layanan_id}/",
+            {"ringkasan": "Ringkasan diperbarui."},
+            format="multipart",
+        )
+        self.assertEqual(ubah.status_code, 200)
+        self.assertEqual(ubah.json()["ringkasan"], "Ringkasan diperbarui.")
+        hapus = self.client.delete(f"/api/kelola/layanan/{layanan_id}/")
+        self.assertEqual(hapus.status_code, 204)
+
+
 class KelolaPesanTest(APITestCase):
     @classmethod
     def setUpTestData(cls):

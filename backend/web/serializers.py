@@ -97,6 +97,31 @@ class AgendaSerializer(serializers.ModelSerializer):
         fields = ("id", "nama_kegiatan", "waktu_mulai", "tempat", "keterangan")
 
 
+class AgendaKelolaSerializer(AgendaSerializer):
+    pass
+
+
+class LayananKelolaSerializer(serializers.ModelSerializer):
+    gambar = GambarAbsolutField(read_only=True)
+    gambar_upload = serializers.ImageField(
+        write_only=True, required=False, source="gambar"
+    )
+
+    class Meta:
+        model = Layanan
+        fields = (
+            "id",
+            "nama",
+            "slug",
+            "ringkasan",
+            "deskripsi",
+            "gambar",
+            "gambar_upload",
+            "urutan",
+        )
+        read_only_fields = ("slug",)
+
+
 class BeritaSerializer(serializers.ModelSerializer):
     gambar_sampul = GambarAbsolutField(read_only=True)
 
