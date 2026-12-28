@@ -108,18 +108,18 @@ dan React).
 ## Arsitektur
 
 ```
-┌──────────────────────┐   ┌────────────────────────────────────────────┐
-│ Browser (masyarakat) │ →  │ Frontend (Vite + React)                     │
-│                      │   │ https://sdmpk-baturan-web.vercel.app        │
-│ Admin/pengurus       │ →  │ Vercel (produksi) / Docker (lokal)          │
-└──────────────────────┘   └───────────────┬────────────────────────────┘
-                                             │ REST API + JWT (Header Authorization)
-                                             ▼
-┌────────────────────────────────────────────┐
+┌──────────────────────┐   ┌──────────────────────────────────────────────┐
+│ Browser (masyarakat) │ → │ Frontend (Vite + React)                       │
+│                      │   │ https://sdmuh-baturan.forcehope.my.id         │
+│ Admin/pengurus       │ → │ Vercel (produksi) / Docker (lokal)            │
+└──────────────────────┘   └───────────────┬──────────────────────────────┘
+                                            │ REST API + JWT (Authorization)
+                                            ▼
+┌──────────────────────────────────────────────┐
 │ Backend (Django + DRF)                       │
-│ https://sdmpk-baturan.onrender.com           │
+│ https://api.sdmuh-baturan.forcehope.my.id    │
 │ Render (produksi) / Gunicorn (lokal/Docker)  │
-└──────────────┬─────────────────────────────┘
+└──────────────┬───────────────────────────────┘
                │
    ┌───────────┴────────────┐
    ▼                        ▼
@@ -132,35 +132,57 @@ Lokal:
 - API: `http://localhost:8000/api/` · dokumentasi: `http://localhost:8000/api/docs/`
 
 Produksi:
-- Frontend: `https://sdmpk-baturan-web.vercel.app` (Vercel, root directory `frontend`)
-- API: `https://sdmpk-baturan.onrender.com` (Render, Docker, root directory `backend`)
+- Frontend: `https://sdmuh-baturan.forcehope.my.id` (domain utama, Vercel; alias `https://sdmpk-baturan-web.vercel.app`, root directory `frontend`)
+- API: `https://api.sdmuh-baturan.forcehope.my.id` (domain utama, Render; alias `https://sdmpk-baturan.onrender.com`, Docker, root directory `backend`)
 - Database: PostgreSQL Supabase (Session pooler)
 - Media: Supabase Storage (S3, bucket `media`, akses publik)
+
+### Domain dan DNS
+
+Domain `forcehope.my.id` dikelola di DNS Manager **Exabytes** (domain pribadi, aktif sampai 2 Desember 2027; Registrar Lock aktif). Kedua subdomain sudah memakai HTTPS.
+
+| Subdomain | Tipe | Target | Fungsi | Status |
+|---|---|---|---|---|
+| `sdmuh-baturan.forcehope.my.id` | CNAME | `faf0aa3628d028c6.vercel-dns-017.com` | Frontend Vercel | Aktif, SSL aktif |
+| `api.sdmuh-baturan.forcehope.my.id` | CNAME | `sdmpk-baturan.onrender.com` | Backend Render | Aktif, SSL aktif |
 
 ### Deploy produksi
 
 **Backend (Render)**
 - Web Service dari repo, Docker, root directory `backend`, Dockerfile `./Dockerfile`.
-- Env: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS=<domain-render>`,
-  `CSRF_TRUSTED_ORIGINS=https://<domain-render>`,
-  `CORS_ALLOWED_ORIGINS=https://<domain-frontend>`,
-  `DATABASE_URL=<session pooler Supabase>`, `USE_S3=True`, dan `AWS_*` Supabase:
-  `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_STORAGE_BUCKET_NAME=media`,
-  `AWS_S3_ENDPOINT_URL`, `AWS_S3_REGION_NAME=ap-southeast-1`,
-  `AWS_S3_ADDRESSING_STYLE=path`,
-  `AWS_S3_CUSTOM_DOMAIN=<ref>.supabase.co/storage/v1/object/public/media`.
+- Env:
+  - `SECRET_KEY=<acak panjang>`, `DEBUG=False`
+  - `ALLOWED_HOSTS=sdmpk-baturan.onrender.com,api.sdmuh-baturan.forcehope.my.id`
+  - `CSRF_TRUSTED_ORIGINS=https://api.sdmuh-baturan.forcehope.my.id,https://sdmpk-baturan.onrender.com`
+  - `CORS_ALLOWED_ORIGINS=https://sdmuh-baturan.forcehope.my.id,https://sdmpk-baturan-web.vercel.app`
+  - `DATABASE_URL=<session pooler Supabase>`, `USE_S3=True`, dan `AWS_*` Supabase:
+    `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_STORAGE_BUCKET_NAME=media`,
+    `AWS_S3_ENDPOINT_URL`, `AWS_S3_REGION_NAME=ap-southeast-1`,
+    `AWS_S3_ADDRESSING_STYLE=path`,
+    `AWS_S3_CUSTOM_DOMAIN=<ref>.supabase.co/storage/v1/object/public/media`.
+- Custom domain: tambahkan `api.sdmuh-baturan.forcehope.my.id` di Settings → Custom Domains, lalu arahkan CNAME `api` ke `sdmpk-baturan.onrender.com` di DNS.
 - Setelah deploy: `uv run python manage.py migrate`, `seed_data`, `createsuperuser`
   (cukup sekali saat database masih kosong).
 
 **Frontend (Vercel)**
 - Import repo, root directory `frontend`, framework Vite, build `npm run build`,
   output `dist`.
-- Env: `VITE_API_URL=https://<domain-render>` lalu redeploy.
+- Env: `VITE_API_URL=https://api.sdmuh-baturan.forcehope.my.id`. Di Vercel pilih tipe **Config** (bukan Secret) karena variabel `VITE_*` memang publik dan ditanam saat build; setelah mengubah env, **Redeploy** deployment terbaru tanpa build cache.
+- Custom domain: tambahkan `sdmuh-baturan.forcehope.my.id` di Project → Domains, lalu arahkan CNAME `sdmuh-baturan` sesuai target Vercel.
 
 **Supabase**
 - Buat bucket Storage `media` dengan akses publik.
 - Ambil S3 Access Key dari Project Settings → Storage → S3 Connection.
 - Untuk database, pakai connection string mode Session pooler (port 5432).
+
+### Status deploy (28 Des 2026)
+
+- `https://sdmuh-baturan.forcehope.my.id` → 200; bundle frontend memuat `https://api.sdmuh-baturan.forcehope.my.id`.
+- `https://api.sdmuh-baturan.forcehope.my.id/api/profil/` → 200; `/api/docs/` → 200.
+- CORS GET dan preflight dari origin frontend custom → 200 dengan `Access-Control-Allow-Origin` yang sesuai.
+- Login JWT staf dan endpoint `/api/kelola/{agenda,layanan,berita,pesan}/` → 200.
+- Rute SPA `/masuk` dan `/kelola` → 200.
+- Test backend: 17 test lulus; `npm run lint` dan `npm run build` frontend lulus.
 
 ## Menjalankan di laptop
 
@@ -176,7 +198,7 @@ uv run python manage.py createsuperuser
 uv run python manage.py runserver
 # API: http://127.0.0.1:8000/api/   docs: http://127.0.0.1:8000/api/docs/
 # Admin: http://127.0.0.1:8000/admin/
-uv run python manage.py test   # menjalankan 15 test
+uv run python manage.py test   # menjalankan 17 test
 ```
 
 ### Frontend (npm)
@@ -235,7 +257,7 @@ navigasi publik (header/footer) agar tampilan umum tetap bersih.
 - Foto kegiatan dan tangkapan layar media sosial berasal dari berkas yang diberikan
   tim serta sumber yang dicantumkan pada berita. Beberapa foto menampilkan siswa dan
   poster PPDB memuat nomor telepon; pastikan izin tertulis sekolah/pemilik foto
-  sebelum publikasi. Hero profil masih ilustrasi netral buatan tim.
+  sebelum publikasi. Hero profil memakai foto papan nama sekolah dari berkas tim.
 - Tidak ada data pribadi (nomor HP pribadi, alamat rumah, NIK) yang ditampilkan.
   Nomor Humas **0859 5146 6102** yang ditampilkan adalah kontak resmi yang telah
   dipublikasikan sekolah melalui panel Google dan Instagram.

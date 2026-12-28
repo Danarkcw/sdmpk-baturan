@@ -103,7 +103,7 @@ Semua di bawah `/api/`, keluaran JSON.
 - [x] Custom manager/QuerySet untuk berita terbit, dipakai di endpoint publik
 - [x] Slug otomatis tetap unik jika judul sama
 - [x] Management command `seed_data` yang mengisi **data riil** + gambarnya ke DB kosong
-- [x] Minimal **6 test** `APITestCase` (15 test lulus 27 Des 2026):
+- [x] Minimal **6 test** `APITestCase` (17 test lulus 28 Des 2026):
   1. semua endpoint publik 200;
   2. berita draf/masa depan tidak muncul di list, detailnya 404;
   3. `POST /api/pesan/` valid → 201 dan tersimpan;
