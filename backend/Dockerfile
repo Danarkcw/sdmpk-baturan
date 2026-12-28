@@ -17,7 +17,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY . .
 
-RUN uv run python manage.py collectstatic --noinput || true
+RUN uv run python manage.py collectstatic --noinput
 
 RUN mkdir -p /app/media \
     && useradd --create-home --shell /usr/sbin/nologin appuser \
