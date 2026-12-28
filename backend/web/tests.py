@@ -1,6 +1,7 @@
 import tempfile
 from datetime import timedelta
 from io import BytesIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
@@ -137,6 +138,17 @@ class BeritaTerbitTest(APITestCase):
         berita = Berita.objects.get(judul="Berita Terjadwal Masa Depan")
         respons = self.client.get(f"/api/berita/{berita.slug}/")
         self.assertEqual(respons.status_code, 404)
+
+    def test_berita_terbit_dinamis_tanpa_restart(self):
+        berita = Berita.objects.get(judul="Berita Terjadwal Masa Depan")
+        self.assertEqual(
+            self.client.get(f"/api/berita/{berita.slug}/").status_code, 404
+        )
+        waktu_lewat = timezone.now() + timedelta(days=8)
+        with patch("web.models.timezone.now", return_value=waktu_lewat):
+            self.assertEqual(
+                self.client.get(f"/api/berita/{berita.slug}/").status_code, 200
+            )
 
 
 class PesanTest(APITestCase):

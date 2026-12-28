@@ -72,12 +72,14 @@ class LayananViewSet(viewsets.ReadOnlyModelViewSet):
 class BeritaViewSet(viewsets.ReadOnlyModelViewSet):
     """Hanya berita terbit (custom manager ``terbit()``) yang bisa diakses publik."""
 
-    queryset = Berita.objects.terbit()
     serializer_class = BeritaSerializer
     lookup_field = "slug"
     pagination_class = BeritaPagination
     filter_backends = [SearchFilter]
     search_fields = ["judul", "isi"]
+
+    def get_queryset(self):
+        return Berita.objects.terbit()
 
 
 class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
