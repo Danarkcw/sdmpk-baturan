@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+backend/media/
+backend/staticfiles/
+backend/.env
+
+# Node
+node_modules/
+dist/
+frontend/.env
+
+# Docker
+*.log
+
+# OS/Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Tooling environment
+.github/modernize/

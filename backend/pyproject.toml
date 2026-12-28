@@ -1,0 +1,23 @@
+[project]
+name = "sdmuh-pk-baturan-backend"
+version = "1.0.0"
+description = "Backend Django + DRF untuk website SD Muhammadiyah PK Baturan (Tugas 2 TIF1336)"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0,<7.0",
+    "djangorestframework>=3.17,<4.0",
+    "django-cors-headers>=4.3.0",
+    "drf-spectacular>=0.28.0",
+    "djangorestframework-simplejwt>=5.3.0",
+    "dj-database-url>=2.2.0",
+    "whitenoise>=6.6.0",
+    "gunicorn>=22.0.0",
+    "django-storages>=1.14.0",
+    "boto3>=1.34.0",
+    "psycopg[binary]>=3.2.0",
+    "Pillow>=10.3.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.uv]
+package = false
