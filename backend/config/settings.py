@@ -119,7 +119,7 @@ USE_S3 = os.getenv("USE_S3", "False").lower() in ("1", "true", "yes")
 if USE_S3:
     STORAGES = {
         "default": {
-            "BACKEND": "storages.backends.s3.S3Boto3Storage",
+            "BACKEND": "storages.backends.s3.S3Storage",
         },
         "staticfiles": {
             "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
