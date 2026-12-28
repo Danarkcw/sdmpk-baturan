@@ -137,6 +137,21 @@ Produksi:
 - Database: PostgreSQL Supabase (Session pooler)
 - Media: Supabase Storage (S3, bucket `media`, akses publik)
 
+### Alasan pemilihan platform
+
+- **Vercel (frontend):** hosting statis untuk hasil `npm run build` (Vite) dengan
+  deploy otomatis dari GitHub, pengaturan domain kustom dan sertifikat HTTPS yang
+  mudah, serta CDN global; cocok karena frontend hanya berupa berkas statis yang
+  mengambil data dari API.
+- **Render (backend):** mendukung deploy langsung dari `backend/Dockerfile`
+  (Gunicorn) dengan root directory `backend`, pengelolaan environment variable
+  rahasia di dashboard, domain kustom + HTTPS, dan cukup untuk pengunjung skala
+  tugas kuliah; cocok dengan backend Django + WhiteNoise yang sudah dikontainerkan.
+- **Supabase (database & media):** menyediakan PostgreSQL dan object storage
+  kompatibel S3 dalam satu layanan; `DATABASE_URL` (session pooler) langsung
+  dipakai `dj-database-url`, sedangkan Storage dipakai `django-storages` sehingga
+  gambar unggahan tetap ada setelah redeploy tanpa server terpisah.
+
 ### Domain dan DNS
 
 Domain `forcehope.my.id` dikelola di DNS Manager **Exabytes** (domain pribadi, aktif sampai 2 Desember 2027; Registrar Lock aktif). Kedua subdomain sudah memakai HTTPS.
@@ -182,7 +197,7 @@ Domain `forcehope.my.id` dikelola di DNS Manager **Exabytes** (domain pribadi, a
 - CORS GET dan preflight dari origin frontend custom → 200 dengan `Access-Control-Allow-Origin` yang sesuai.
 - Login JWT staf dan endpoint `/api/kelola/{agenda,layanan,berita,pesan}/` → 200.
 - Rute SPA `/masuk` dan `/kelola` → 200.
-- Test backend: 17 test lulus; `npm run lint` dan `npm run build` frontend lulus.
+- Test backend: 18 test lulus; `npm run lint` dan `npm run build` frontend lulus.
 
 ## Menjalankan di laptop
 
@@ -198,7 +213,7 @@ uv run python manage.py createsuperuser
 uv run python manage.py runserver
 # API: http://127.0.0.1:8000/api/   docs: http://127.0.0.1:8000/api/docs/
 # Admin: http://127.0.0.1:8000/admin/
-uv run python manage.py test   # menjalankan 17 test
+uv run python manage.py test   # menjalankan 18 test
 ```
 
 ### Frontend (npm)
