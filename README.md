@@ -108,34 +108,59 @@ dan React).
 ## Arsitektur
 
 ```
-┌──────────────────────┐   ┌──────────────────────────────────┐
-│ Browser (masyarakat) │ →  │ Frontend (Vite + React)           │
-│                      │   │ domain: https://sdmuh-baturan.…   │
-│ Admin/pengurus       │ →  │ Vercel (produksi) / Docker (lokal)│
-└──────────────────────┘   └───────────────┬────────────────────┘
+┌──────────────────────┐   ┌────────────────────────────────────────────┐
+│ Browser (masyarakat) │ →  │ Frontend (Vite + React)                     │
+│                      │   │ https://sdmpk-baturan-web.vercel.app        │
+│ Admin/pengurus       │ →  │ Vercel (produksi) / Docker (lokal)          │
+└──────────────────────┘   └───────────────┬────────────────────────────┘
                                              │ REST API + JWT (Header Authorization)
                                              ▼
-┌──────────────────────────────────────────┐
-│ Backend (Django + DRF)                     │
-│ domain API: https://api.sdmuh-baturan.…    │
-│ Render (produksi) / Gunicorn (lokal/Docker)│
-└──────────────┬───────────────────────────┘
+┌────────────────────────────────────────────┐
+│ Backend (Django + DRF)                       │
+│ https://sdmpk-baturan.onrender.com           │
+│ Render (produksi) / Gunicorn (lokal/Docker)  │
+└──────────────┬─────────────────────────────┘
                │
    ┌───────────┴────────────┐
    ▼                        ▼
-PostgreSQL            Object storage (gambar)
-Neon / Supabase       Supabase Storage (S3)
+PostgreSQL              Object storage (gambar)
+Supabase (session pooler) Supabase Storage (S3)
 ```
 
 Lokal:
 - Frontend: `http://localhost:5173`
 - API: `http://localhost:8000/api/` · dokumentasi: `http://localhost:8000/api/docs/`
 
-Produksi (target):
-- Frontend: `https://sdmuh-baturan.forcehope.my.id` (Vercel)
-- API: `https://api.sdmuh-baturan.forcehope.my.id` (Render) **[URL final diisi saat deploy]**
-- Database: PostgreSQL (Neon/Supabase)
-- Media: Supabase Storage
+Produksi:
+- Frontend: `https://sdmpk-baturan-web.vercel.app` (Vercel, root directory `frontend`)
+- API: `https://sdmpk-baturan.onrender.com` (Render, Docker, root directory `backend`)
+- Database: PostgreSQL Supabase (Session pooler)
+- Media: Supabase Storage (S3, bucket `media`, akses publik)
+
+### Deploy produksi
+
+**Backend (Render)**
+- Web Service dari repo, Docker, root directory `backend`, Dockerfile `./Dockerfile`.
+- Env: `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS=<domain-render>`,
+  `CSRF_TRUSTED_ORIGINS=https://<domain-render>`,
+  `CORS_ALLOWED_ORIGINS=https://<domain-frontend>`,
+  `DATABASE_URL=<session pooler Supabase>`, `USE_S3=True`, dan `AWS_*` Supabase:
+  `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_STORAGE_BUCKET_NAME=media`,
+  `AWS_S3_ENDPOINT_URL`, `AWS_S3_REGION_NAME=ap-southeast-1`,
+  `AWS_S3_ADDRESSING_STYLE=path`,
+  `AWS_S3_CUSTOM_DOMAIN=<ref>.supabase.co/storage/v1/object/public/media`.
+- Setelah deploy: `uv run python manage.py migrate`, `seed_data`, `createsuperuser`
+  (cukup sekali saat database masih kosong).
+
+**Frontend (Vercel)**
+- Import repo, root directory `frontend`, framework Vite, build `npm run build`,
+  output `dist`.
+- Env: `VITE_API_URL=https://<domain-render>` lalu redeploy.
+
+**Supabase**
+- Buat bucket Storage `media` dengan akses publik.
+- Ambil S3 Access Key dari Project Settings → Storage → S3 Connection.
+- Untuk database, pakai connection string mode Session pooler (port 5432).
 
 ## Menjalankan di laptop
 
