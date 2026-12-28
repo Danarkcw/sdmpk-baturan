@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-on-surface;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-surface;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--tw-scrollbar-track, #eef2ed);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c3d2c7;
+    border-radius: 9999px;
+    border: 2px solid #eef2ed;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0f5132;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-gutter-sm rounded px-gutter-lg py-gutter-sm font-label text-label-lg transition-all duration-hover ease-smooth;
+  }
+
+  .btn:not(:disabled):hover {
+    @apply -translate-y-1 shadow-lift;
+  }
+
+  .btn:not(:disabled):active {
+    @apply translate-y-0 scale-[0.97];
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-on-primary hover:bg-primary-hover;
+  }
+
+  .btn-outline {
+    @apply border border-primary bg-surface-container-lowest text-primary hover:bg-primary-tint;
+  }
+
+  .btn-light {
+    @apply bg-surface-container-lowest text-primary hover:bg-primary-tint;
+  }
+
+  .btn-sm {
+    @apply rounded px-gutter-md py-gutter-xs font-label text-label-md;
+  }
+
+  .btn-danger {
+    @apply border border-outline-variant bg-surface-container-lowest text-error hover:bg-error-container;
+  }
+
+  .field {
+    @apply flex flex-col gap-gutter-xs;
+  }
+
+  .field > label {
+    @apply font-label text-label-md text-on-surface;
+  }
+
+  .input {
+    @apply w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface transition-colors duration-hover hover:border-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary;
+  }
+
+  .notice {
+    @apply rounded px-gutter-md py-gutter-sm font-body text-body-sm;
+  }
+
+  .notice-error {
+    @apply bg-error-container text-error;
+  }
+
+  .notice-success {
+    @apply bg-primary-container text-on-primary-container;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-gutter-md py-gutter-xs font-label text-label-sm;
+  }
+
+  .badge-green {
+    @apply bg-primary-container text-on-primary-container;
+  }
+
+  .badge-blue {
+    @apply bg-secondary-container text-on-secondary-container;
+  }
+
+  .badge-orange {
+    @apply bg-tertiary-container text-on-tertiary-container;
+  }
+
+  .badge-gray {
+    @apply bg-surface-container text-on-surface-variant;
+  }
+
+  .spinner {
+    @apply inline-block h-7 w-7 animate-spin rounded-full border-2 border-outline-variant border-t-primary;
+  }
+
+  .admin-table {
+    @apply w-full border-collapse font-body text-body-sm;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    @apply border-b border-outline-variant px-gutter-sm py-gutter-sm text-left;
+  }
+
+  .admin-table th {
+    @apply font-label text-label-sm uppercase text-on-surface-variant;
+  }
+
+  .card-hover {
+    @apply transition-all duration-hover ease-smooth;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2 border-primary shadow-lift-lg;
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-current transition-transform duration-hover ease-smooth;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: #e8efe9;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.6s linear infinite;
+  }
+
+  .spotlight {
+    position: relative;
+  }
+
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(15, 81, 50, 0.08),
+      transparent 65%
+    );
+    transition: opacity 300ms ease;
+  }
+
+  @media (pointer: fine) {
+    .spotlight:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .pola-geometris {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .pola-geometris::before {
+    content: '';
+    position: absolute;
+    inset: -96px;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230F5132' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 96px 96px;
+    opacity: 0.07;
+    animation: drift 40s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .pola-geometris--terang::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.09;
+    animation: drift 40s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-96px, -96px, 0) rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
