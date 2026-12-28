@@ -22,7 +22,7 @@ SECRET_KEY = os.getenv(
     "django-insecure-kunci-hanya-untuk-pengembangan-lokal-saja-jangan-dipakai-di-produksi",
 )
 
-DEBUG = os.getenv("DEBUG", "True").lower() in ("1", "true", "yes")
+DEBUG = os.getenv("DEBUG", "False").lower() in ("1", "true", "yes")
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
