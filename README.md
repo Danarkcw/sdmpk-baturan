@@ -7,6 +7,10 @@ binaan Muhammadiyah di Desa Baturan, Kec. Colomadu, Kab. Karanganyar, Jawa Tenga
 > (TIF1336)** dan **bukan** website resmi SD Muhammadiyah PK Baturan, kecuali
 > ada persetujuan tertulis pengurus.
 
+## Video demo
+
+[Tonton video demo website di Google Drive](https://drive.google.com/file/d/1YjVg-H0dVZv9GVkm3tPLRKf2Jur1Rgbf/view?usp=sharing)
+
 ## Tim
 
 | Nama | NIM | Peran |
